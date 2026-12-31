@@ -1,6 +1,4 @@
 import prisma from "../config/prisma.js";
-
-const prisma = new PrismaClient();
 let extractor = null;
 
 //load the model for query embedding extraction
