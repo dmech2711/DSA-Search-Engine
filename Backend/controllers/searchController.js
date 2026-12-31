@@ -1,4 +1,5 @@
 import prisma from "../config/prisma.js";
+import { pipeline } from "@xenova/transformers";
 let extractor = null;
 
 //load the model for query embedding extraction
