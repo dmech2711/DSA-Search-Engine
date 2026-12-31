@@ -1,5 +1,4 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient();
+import prisma from "../config/prisma.js";
 import { searchProblemsByQuery } from './searchController.js';
 
 // 1. Get all sheets of logged-in user

@@ -1,8 +1,8 @@
+import prisma from "../config/prisma.js";
+
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
 import validator from 'validator';
-const prisma = new PrismaClient();
 
 //for signup
 export const register = async (req, res) => {
