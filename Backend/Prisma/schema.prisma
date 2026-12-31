@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  UID      String @id @default(uuid())
+  Name     String
+  Email    String @unique
+  Password String
+
+  sheets          Sheet[]
+  solvedQuestions SolvedQuestion[]
+}
+
+model Problems {
+  Pid              String @id @default(uuid())
+  Title            String
+  Link             String @unique
+  Tag              String[]
+  Platform_name    String
+  VectorEmbeddings Unsupported("vector(384)")
+  sheetProblems   Sheet_problems[]
+  solvedQuestions SolvedQuestion[]
+}
+
+model Sheet {
+  SID   String @id @default(uuid())
+  Title String
+  UID   String
+
+  user     User @relation(fields: [UID], references: [UID], onDelete: Cascade)
+  problems Sheet_problems[]
+}
+
+model Sheet_problems {
+  SID String
+  PID String
+
+  sheet   Sheet    @relation(fields: [SID], references: [SID], onDelete: Cascade)
+  problem Problems @relation(fields: [PID], references: [Pid], onDelete: Cascade)
+
+  @@id([SID, PID])
+}
+
+model SolvedQuestion {
+  SolID String @id @default(uuid())
+  UID   String
+  PID   String
+  solvedAt DateTime @default(now())
+
+  user    User     @relation(fields: [UID], references: [UID], onDelete: Cascade)
+  problem Problems @relation(fields: [PID], references: [Pid], onDelete: Cascade)
+
+  @@unique([UID, PID])
+}

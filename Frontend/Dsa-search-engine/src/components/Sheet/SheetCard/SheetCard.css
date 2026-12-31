@@ -1,0 +1,98 @@
+
+.sheet-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 23px 25px;
+    margin-bottom: 16px;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+}
+
+.sheet-card:hover {
+    border-color: #bfdbfe;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.07);
+}
+
+.sheet-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.sheet-card-top h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.sheet-card-btns {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.sheet-card-btns button {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #eff6ff;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sheet-card-btns button:hover {
+    background: #dbeafe;
+    border-color: #93c5fd;
+    transform: translateY(-2px);
+}
+
+.sheet-card-btns .del-btn {
+    background: #fff1f2;
+    border-color: #fecdd3;
+}
+
+.sheet-card-btns .del-btn:hover {
+    background: #ffe4e6;
+    border-color: #fda4af;
+}
+
+.sheet-problems {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 22px;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    animation: sheetExpand 0.25s ease;
+}
+
+@keyframes sheetExpand {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .sheet-card {
+        padding: 18px;
+    }
+
+    .sheet-card-top h3 {
+        font-size: 18px;
+    }
+}
