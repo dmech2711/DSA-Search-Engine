@@ -1,4 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { API_URL } from "../../config.js";
+
 
 const initialState = {
   solvedProblems: [],
@@ -16,8 +18,8 @@ export const fetchDashboardData = createAsyncThunk(
     const headers = { Authorization: `Bearer ${token}` };
 
     const [solvedRes, streakRes] = await Promise.all([
-      fetch("http://localhost:3030/solved/", { headers }),
-      fetch("http://localhost:3030/solved/streak", { headers }),
+      fetch(`${API_URL}/solved/`, { headers }),
+      fetch(`${API_URL}/solved/streak`, { headers }),
     ]);
 
     if (!solvedRes.ok || !streakRes.ok) {
@@ -43,7 +45,7 @@ export const toggleSolvedProblem = createAsyncThunk(
   async ({ PID, solved }, { dispatch }) => {
     const token = localStorage.getItem("token");
 
-    const response = await fetch("http://localhost:3030/solved/toggle", {
+    const response = await fetch(`${API_URL}/solved/toggle`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
