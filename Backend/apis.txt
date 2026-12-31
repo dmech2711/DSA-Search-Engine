@@ -1,0 +1,17 @@
+/solved/
+/solved/toggle
+/solved/streak 
+
+
+/sheet/create 
+/sheet/my-sheets
+/sheet/delete/:sid
+/sheet/add-problem/:sid
+/sheet/remove-problem/:sid/:pid
+
+
+/search/
+
+/user/register
+/user/login
+/user/delete
